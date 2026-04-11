@@ -8,6 +8,12 @@ const fretboard = document.querySelector('.fretboard');
 const selectedInstrumentSelector = document.querySelector('#instrument-selector');
 const accidentalSelector = document.querySelector('.accidental-selector');
 const numberOfFretsSelector = document.querySelector('#number-of-frets');
+const showAllnNotesSelector = document.querySelector('#show-all-notes');
+const showMultipleNoteSelector = document.querySelector('#show-multiple-notes');
+
+let allNotes;
+let showMultipleNotes;
+
 
 let numberOfFrets = 20;
 
@@ -74,6 +80,7 @@ const app = {
                     }
                 }
         }
+        allNotes = document.querySelectorAll('.note-fret');
     },
     generateNoteNames(noteIndex, accidentals) {
         noteIndex = noteIndex % 12;
@@ -92,20 +99,33 @@ const app = {
             selectedInstrumentSelector.appendChild(instrumentOption);
         }
     },
-    setupEventListeners() {
-        fretboard.addEventListener('mouseover', (event) => {
-            if (event.target.classList.contains('note-fret')) {
+    shownoteDot (event) {
+        if (event.target.classList.contains('note-fret')) {
+            if (showMultipleNotes) {
+                app.toggleMultipleNotes(event.target.dataset.note, 1)
+            } else {
                 event.target.style.setProperty('--noteDotOpacity', 1);
             }
-        });
-        fretboard.addEventListener('mouseout', (event) => {
+                
+            }
+    },
+    hideNoteDot (event) {
+        if (showMultipleNotes) {
+            app.toggleMultipleNotes(event.target.dataset.note, 0)
+        } else {
             event.target.style.setProperty('--noteDotOpacity', 0);
-        });
+        }
+            event.target.style.setProperty('--noteDotOpacity', 0);
+    },
+
+    setupEventListeners() {
+        fretboard.addEventListener('mouseover', this.shownoteDot);
+        fretboard.addEventListener('mouseout', this.hideNoteDot);
 // this is option for other Instruments
         selectedInstrumentSelector.addEventListener('change', (event) => {
             selectedInstrument = event.target.value;
             numberOfStrings = instrumentTuningPresets[selectedInstrument].length;
-            this.setupFretboard();
+            this.setupFretboard(); 
         });
 
         accidentalSelector.addEventListener('click', (event) => {
@@ -119,7 +139,31 @@ const app = {
         numberOfFretsSelector.addEventListener('change', () => {
             numberOfFrets = numberOfFretsSelector.value;
             this.setupFretboard(); 
-        })
+        });
+        showAllnNotesSelector.addEventListener('change', () => {
+            if (showAllnNotesSelector.checked) {
+                root.style.setProperty('--noteDotOpacity', 1);
+                fretboard.removeEventListener('mouseover', this.shownoteDot);
+                fretboard.removeEventListener('mouseout', this.hideNoteDot);
+                this.setupFretboard();
+            } else {
+                root.style.setProperty('--noteDotOpacity', 0);
+                fretboard.addEventListener('mouseover', this.shownoteDot);
+                fretboard.addEventListener('mouseout', this.hideNoteDot);
+                this.setupFretboard();
+            }
+        });
+        showMultipleNoteSelector.addEventListener('change', () => {
+            showMultipleNotes = !showMultipleNotes;
+        });
+    },
+    toggleMultipleNotes(noteName, opacity) {
+        
+        for (let i = 0; i < allNotes.length; i++) {
+            if (allNotes[i].dataset.note === noteName) {
+                allNotes[i].style.setProperty('--noteDotOpacity', opacity);
+            }
+        }
     }
 }
 
