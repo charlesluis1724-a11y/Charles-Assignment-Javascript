@@ -10,6 +10,25 @@
 <body>
     
 <div class="overflow">
+    <div class="settings">
+        <label for="instrument-selector">Selected Instrument: </label>
+        <select name="instrument-selector" id="instrument-selector">
+        </select>
+        <div class="accidental-selector">
+                <input type="radio" class="acc-select" id="Flats" name="accidentals" value="Flats" checked>
+                <label for="Flats">♭</label>
+                <input type="radio" class="acc-select" id="Sharp" name="accidentals" value="Sharp">
+                <label for="Sharp ">♯</label>
+        </div>
+        <label class="number-of-frets" for="number-of-frets">Number of Frets: </label>
+        <input type="number" id="number-of-frets" min="5" max="30" value="20">
+        
+        <label for="show-all-notes">show-all-notes: </label>
+        <input type="checkbox" id="show-all-notes">
+        
+        <label for="show-multiple-notes">show multiple notes: </label>
+        <input type="checkbox" id="show-multiple-notes">
+    </div>
     <div class="fretboard">
         <!-- <div class="string">
             <div class="note-fret"></div>
@@ -109,8 +128,6 @@
             <div class="note-fret"></div>
             <div class="note-fret"></div>
         </div> -->
-
-        
     </div>
 
     <!-- <button id="button1">click me</button>

@@ -7,6 +7,7 @@
      --string-top-position: calc(var(--fretboard-height) / var(--number-of-strings) / 3 - var(--half-string-height));
      --double-fret-mark-position-1: calc(var(--fretboard-height) * 0.28);
      --double-fret-mark-position-2: calc(var(--fretboard-height) * 0.61);
+     --noteDotOpacity: 0;
     }
 
 
@@ -22,9 +23,28 @@ body {
     background-color: rgb(44, 44, 44);
 }
 
+.settings {
+    display: flex;
+    background-color: #421717;
+    color: #c8ff00;
+    padding: 20px;
+    border-bottom: 1px solid #c8ff00;
+}
+
+.accidental-selector {
+    margin-left: 50px;
+}
+.number-of-frets {
+    margin-left: 50px;
+}
+label {
+    margin: 0 10px;
+}
+
+
 .overflow {
     width: 96%;
-    height: 550px;
+    height: 600px;
     overflow: hidden;
 }
 
@@ -82,15 +102,15 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     content: attr(data-note);
     font-size: 30px;
-    color: #b000d3;
+    color: #421717;
     width: 50px;
     height: 50px;
-    background-color: #f7fffc;
+    background-color: #c8ff00;
     border-radius: 50%;
     text-align: center;
     line-height: 50px;
     z-index: 1;
-    opacity: 1;
+    opacity: var(--noteDotOpacity);
 }
 
 
